@@ -2,6 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { YOGA_ENCYCLOPEDIA } from '../src/data/yogaEncyclopedia';
 import { FORMATION_IMAGE_ALT, formationImageSrc } from '../src/data/formationImages';
+import {
+  SHADI_MUHURAT_PATH,
+  SHADI_MUHURAT_TITLE,
+  SHADI_MUHURAT_DESCRIPTION,
+  SHADI_MUHURAT_HEADING,
+  SHADI_MUHURAT_HERO_IMAGE,
+  SHADI_MUHURAT_CONTENT_HTML
+} from '../src/data/shadiMuhuratArticle';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -15,6 +23,12 @@ interface RouteSEO {
   heading: string;
   contentHtml: string;
   schemaType?: string;
+  ogImage?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 const STATIC_ROUTES: RouteSEO[] = [
@@ -89,6 +103,17 @@ const STATIC_ROUTES: RouteSEO[] = [
     `
   }
 ];
+
+// Editorial guide: Shadi Muhurat 2027 (article content lives in src/data/shadiMuhuratArticle.ts)
+STATIC_ROUTES.push({
+  path: SHADI_MUHURAT_PATH,
+  title: SHADI_MUHURAT_TITLE,
+  description: SHADI_MUHURAT_DESCRIPTION,
+  heading: SHADI_MUHURAT_HEADING,
+  schemaType: 'Article',
+  ogImage: SHADI_MUHURAT_HERO_IMAGE,
+  contentHtml: SHADI_MUHURAT_CONTENT_HTML
+});
 
 // Add all 18 Encyclopedia Yogas with internal interlinks
 for (const yoga of YOGA_ENCYCLOPEDIA) {
@@ -226,6 +251,43 @@ function generatePrerenderedPages() {
       /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
       `<meta name="twitter:url" content="${fullCanonicalUrl}" />`
     );
+
+    // 5b. Replace OG / Twitter image when the route carries its own (e.g. an article hero image)
+    if (route.ogImage) {
+      const ogImageUrl = `${DOMAIN}${route.ogImage.src}`;
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image" content="${ogImageUrl}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image:secure_url"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image:secure_url" content="${ogImageUrl}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image:type"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image:type" content="image/webp" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image:width"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image:width" content="${route.ogImage.width}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image:height"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image:height" content="${route.ogImage.height}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+property="og:image:alt"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image:alt" content="${escapeHtml(route.ogImage.alt)}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
+        `<meta name="twitter:image" content="${ogImageUrl}" />`
+      );
+      pageHtml = pageHtml.replace(
+        /<meta\s+name="twitter:image:alt"\s+content=".*?"\s*\/?>/i,
+        `<meta name="twitter:image:alt" content="${escapeHtml(route.ogImage.alt)}" />`
+      );
+    }
 
     // 6. Inject rich crawlable HTML content for Search Engine Bots directly in the initial HTML
     const botContentBlock = `
