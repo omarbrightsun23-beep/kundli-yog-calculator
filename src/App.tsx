@@ -8,6 +8,12 @@ import { DashaTimeline } from './components/DashaTimeline';
 import { PlanetaryTable } from './components/PlanetaryTable';
 import { PSEOYogaDirectory } from './components/PSEOYogaDirectory';
 import { SemanticYogaGuide } from './components/SemanticYogaGuide';
+import { ShadiMuhuratArticle } from './components/ShadiMuhuratArticle';
+import {
+  SHADI_MUHURAT_PATH,
+  SHADI_MUHURAT_TITLE,
+  SHADI_MUHURAT_DESCRIPTION
+} from './data/shadiMuhuratArticle';
 import { GoogleAd } from './components/GoogleAd';
 import { Footer } from './components/Footer';
 import { BirthInput, ChartAnalysis, DashaPeriod } from './types/astrology';
@@ -55,6 +61,7 @@ export default function App() {
   // Active yoga article for deep-link / modal
   const [activeYogaArticle, setActiveYogaArticle] = useState<YogaArticle | null>(null);
   const [isNotFoundRoute, setIsNotFoundRoute] = useState<boolean>(false);
+  const [isShadiMuhuratRoute, setIsShadiMuhuratRoute] = useState<boolean>(false);
 
   // Modals state
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -96,6 +103,8 @@ export default function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname;
+
+      setIsShadiMuhuratRoute(path === SHADI_MUHURAT_PATH);
 
       if (path.startsWith('/yoga/')) {
         const slug = path.replace('/yoga/', '').replace(/\/$/, '');
@@ -173,6 +182,17 @@ export default function App() {
           title: 'Complete Sitemap — KundliYog Vedic Astrology Directory',
           description: 'Explore the full sitemap of classical yogas, doshas, ephemeris calculations, and Vedic astrology resources on KundliYog.',
           canonicalUrl: `${DOMAIN}/sitemap`
+        });
+        return;
+      } else if (path === SHADI_MUHURAT_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: SHADI_MUHURAT_TITLE,
+          description: SHADI_MUHURAT_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${SHADI_MUHURAT_PATH}`,
+          ogType: 'article'
         });
         return;
       }
@@ -369,6 +389,8 @@ export default function App() {
               </button>
             </div>
           </div>
+        ) : isShadiMuhuratRoute ? (
+          <ShadiMuhuratArticle />
         ) : (
           <>
             {/* HERO SECTION */}
