@@ -18,6 +18,14 @@ import {
   KUNDLI_MATCHING_SCORE_HERO_IMAGE,
   KUNDLI_MATCHING_SCORE_CONTENT_HTML
 } from '../src/data/kundliMatchingScoreArticle';
+import {
+  GUN_MILAN_BELOW_18_PATH,
+  GUN_MILAN_BELOW_18_TITLE,
+  GUN_MILAN_BELOW_18_DESCRIPTION,
+  GUN_MILAN_BELOW_18_HEADING,
+  GUN_MILAN_BELOW_18_HERO_IMAGE,
+  GUN_MILAN_BELOW_18_CONTENT_HTML
+} from '../src/data/gunMilanBelow18Article';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -132,6 +140,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: KUNDLI_MATCHING_SCORE_HERO_IMAGE,
   contentHtml: KUNDLI_MATCHING_SCORE_CONTENT_HTML
+});
+
+// Editorial guide: Gun Milan Below 18 (article content lives in src/data/gunMilanBelow18Article.ts)
+STATIC_ROUTES.push({
+  path: GUN_MILAN_BELOW_18_PATH,
+  title: GUN_MILAN_BELOW_18_TITLE,
+  description: GUN_MILAN_BELOW_18_DESCRIPTION,
+  heading: GUN_MILAN_BELOW_18_HEADING,
+  schemaType: 'Article',
+  ogImage: GUN_MILAN_BELOW_18_HERO_IMAGE,
+  contentHtml: GUN_MILAN_BELOW_18_CONTENT_HTML
 });
 
 // Add all 18 Encyclopedia Yogas with internal interlinks

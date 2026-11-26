@@ -20,6 +20,12 @@ import {
   KUNDLI_MATCHING_SCORE_TITLE,
   KUNDLI_MATCHING_SCORE_DESCRIPTION
 } from './data/kundliMatchingScoreArticle';
+import { GunMilanBelow18Article } from './components/GunMilanBelow18Article';
+import {
+  GUN_MILAN_BELOW_18_PATH,
+  GUN_MILAN_BELOW_18_TITLE,
+  GUN_MILAN_BELOW_18_DESCRIPTION
+} from './data/gunMilanBelow18Article';
 import { GoogleAd } from './components/GoogleAd';
 import { Footer } from './components/Footer';
 import { BirthInput, ChartAnalysis, DashaPeriod } from './types/astrology';
@@ -69,6 +75,7 @@ export default function App() {
   const [isNotFoundRoute, setIsNotFoundRoute] = useState<boolean>(false);
   const [isShadiMuhuratRoute, setIsShadiMuhuratRoute] = useState<boolean>(false);
   const [isKundliMatchingScoreRoute, setIsKundliMatchingScoreRoute] = useState<boolean>(false);
+  const [isGunMilanBelow18Route, setIsGunMilanBelow18Route] = useState<boolean>(false);
 
   // Modals state
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -113,6 +120,7 @@ export default function App() {
 
       setIsShadiMuhuratRoute(path === SHADI_MUHURAT_PATH);
       setIsKundliMatchingScoreRoute(path === KUNDLI_MATCHING_SCORE_PATH);
+      setIsGunMilanBelow18Route(path === GUN_MILAN_BELOW_18_PATH);
 
       if (path.startsWith('/yoga/')) {
         const slug = path.replace('/yoga/', '').replace(/\/$/, '');
@@ -211,6 +219,17 @@ export default function App() {
           title: KUNDLI_MATCHING_SCORE_TITLE,
           description: KUNDLI_MATCHING_SCORE_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${KUNDLI_MATCHING_SCORE_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === GUN_MILAN_BELOW_18_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: GUN_MILAN_BELOW_18_TITLE,
+          description: GUN_MILAN_BELOW_18_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${GUN_MILAN_BELOW_18_PATH}`,
           ogType: 'article'
         });
         return;
@@ -412,6 +431,8 @@ export default function App() {
           <ShadiMuhuratArticle />
         ) : isKundliMatchingScoreRoute ? (
           <KundliMatchingScoreArticle />
+        ) : isGunMilanBelow18Route ? (
+          <GunMilanBelow18Article />
         ) : (
           <>
             {/* HERO SECTION */}
