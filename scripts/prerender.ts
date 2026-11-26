@@ -10,6 +10,14 @@ import {
   SHADI_MUHURAT_HERO_IMAGE,
   SHADI_MUHURAT_CONTENT_HTML
 } from '../src/data/shadiMuhuratArticle';
+import {
+  KUNDLI_MATCHING_SCORE_PATH,
+  KUNDLI_MATCHING_SCORE_TITLE,
+  KUNDLI_MATCHING_SCORE_DESCRIPTION,
+  KUNDLI_MATCHING_SCORE_HEADING,
+  KUNDLI_MATCHING_SCORE_HERO_IMAGE,
+  KUNDLI_MATCHING_SCORE_CONTENT_HTML
+} from '../src/data/kundliMatchingScoreArticle';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -113,6 +121,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: SHADI_MUHURAT_HERO_IMAGE,
   contentHtml: SHADI_MUHURAT_CONTENT_HTML
+});
+
+// Editorial guide: Kundli Matching Score Meaning (article content lives in src/data/kundliMatchingScoreArticle.ts)
+STATIC_ROUTES.push({
+  path: KUNDLI_MATCHING_SCORE_PATH,
+  title: KUNDLI_MATCHING_SCORE_TITLE,
+  description: KUNDLI_MATCHING_SCORE_DESCRIPTION,
+  heading: KUNDLI_MATCHING_SCORE_HEADING,
+  schemaType: 'Article',
+  ogImage: KUNDLI_MATCHING_SCORE_HERO_IMAGE,
+  contentHtml: KUNDLI_MATCHING_SCORE_CONTENT_HTML
 });
 
 // Add all 18 Encyclopedia Yogas with internal interlinks

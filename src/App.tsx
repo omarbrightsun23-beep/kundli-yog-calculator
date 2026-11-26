@@ -14,6 +14,12 @@ import {
   SHADI_MUHURAT_TITLE,
   SHADI_MUHURAT_DESCRIPTION
 } from './data/shadiMuhuratArticle';
+import { KundliMatchingScoreArticle } from './components/KundliMatchingScoreArticle';
+import {
+  KUNDLI_MATCHING_SCORE_PATH,
+  KUNDLI_MATCHING_SCORE_TITLE,
+  KUNDLI_MATCHING_SCORE_DESCRIPTION
+} from './data/kundliMatchingScoreArticle';
 import { GoogleAd } from './components/GoogleAd';
 import { Footer } from './components/Footer';
 import { BirthInput, ChartAnalysis, DashaPeriod } from './types/astrology';
@@ -62,6 +68,7 @@ export default function App() {
   const [activeYogaArticle, setActiveYogaArticle] = useState<YogaArticle | null>(null);
   const [isNotFoundRoute, setIsNotFoundRoute] = useState<boolean>(false);
   const [isShadiMuhuratRoute, setIsShadiMuhuratRoute] = useState<boolean>(false);
+  const [isKundliMatchingScoreRoute, setIsKundliMatchingScoreRoute] = useState<boolean>(false);
 
   // Modals state
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -105,6 +112,7 @@ export default function App() {
       const path = window.location.pathname;
 
       setIsShadiMuhuratRoute(path === SHADI_MUHURAT_PATH);
+      setIsKundliMatchingScoreRoute(path === KUNDLI_MATCHING_SCORE_PATH);
 
       if (path.startsWith('/yoga/')) {
         const slug = path.replace('/yoga/', '').replace(/\/$/, '');
@@ -192,6 +200,17 @@ export default function App() {
           title: SHADI_MUHURAT_TITLE,
           description: SHADI_MUHURAT_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${SHADI_MUHURAT_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === KUNDLI_MATCHING_SCORE_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: KUNDLI_MATCHING_SCORE_TITLE,
+          description: KUNDLI_MATCHING_SCORE_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${KUNDLI_MATCHING_SCORE_PATH}`,
           ogType: 'article'
         });
         return;
@@ -391,6 +410,8 @@ export default function App() {
           </div>
         ) : isShadiMuhuratRoute ? (
           <ShadiMuhuratArticle />
+        ) : isKundliMatchingScoreRoute ? (
+          <KundliMatchingScoreArticle />
         ) : (
           <>
             {/* HERO SECTION */}
