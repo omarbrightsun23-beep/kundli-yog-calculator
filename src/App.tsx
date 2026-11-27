@@ -26,6 +26,12 @@ import {
   GUN_MILAN_BELOW_18_TITLE,
   GUN_MILAN_BELOW_18_DESCRIPTION
 } from './data/gunMilanBelow18Article';
+import { NadiDoshaArticle } from './components/NadiDoshaArticle';
+import {
+  NADI_DOSHA_PATH,
+  NADI_DOSHA_TITLE,
+  NADI_DOSHA_DESCRIPTION
+} from './data/nadiDoshaArticle';
 import { GoogleAd } from './components/GoogleAd';
 import { Footer } from './components/Footer';
 import { BirthInput, ChartAnalysis, DashaPeriod } from './types/astrology';
@@ -76,6 +82,7 @@ export default function App() {
   const [isShadiMuhuratRoute, setIsShadiMuhuratRoute] = useState<boolean>(false);
   const [isKundliMatchingScoreRoute, setIsKundliMatchingScoreRoute] = useState<boolean>(false);
   const [isGunMilanBelow18Route, setIsGunMilanBelow18Route] = useState<boolean>(false);
+  const [isNadiDoshaRoute, setIsNadiDoshaRoute] = useState<boolean>(false);
 
   // Modals state
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -121,6 +128,7 @@ export default function App() {
       setIsShadiMuhuratRoute(path === SHADI_MUHURAT_PATH);
       setIsKundliMatchingScoreRoute(path === KUNDLI_MATCHING_SCORE_PATH);
       setIsGunMilanBelow18Route(path === GUN_MILAN_BELOW_18_PATH);
+      setIsNadiDoshaRoute(path === NADI_DOSHA_PATH);
 
       if (path.startsWith('/yoga/')) {
         const slug = path.replace('/yoga/', '').replace(/\/$/, '');
@@ -230,6 +238,17 @@ export default function App() {
           title: GUN_MILAN_BELOW_18_TITLE,
           description: GUN_MILAN_BELOW_18_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${GUN_MILAN_BELOW_18_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === NADI_DOSHA_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: NADI_DOSHA_TITLE,
+          description: NADI_DOSHA_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${NADI_DOSHA_PATH}`,
           ogType: 'article'
         });
         return;
@@ -433,6 +452,8 @@ export default function App() {
           <KundliMatchingScoreArticle />
         ) : isGunMilanBelow18Route ? (
           <GunMilanBelow18Article />
+        ) : isNadiDoshaRoute ? (
+          <NadiDoshaArticle />
         ) : (
           <>
             {/* HERO SECTION */}

@@ -26,6 +26,14 @@ import {
   GUN_MILAN_BELOW_18_HERO_IMAGE,
   GUN_MILAN_BELOW_18_CONTENT_HTML
 } from '../src/data/gunMilanBelow18Article';
+import {
+  NADI_DOSHA_PATH,
+  NADI_DOSHA_TITLE,
+  NADI_DOSHA_DESCRIPTION,
+  NADI_DOSHA_HEADING,
+  NADI_DOSHA_HERO_IMAGE,
+  NADI_DOSHA_CONTENT_HTML
+} from '../src/data/nadiDoshaArticle';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -151,6 +159,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: GUN_MILAN_BELOW_18_HERO_IMAGE,
   contentHtml: GUN_MILAN_BELOW_18_CONTENT_HTML
+});
+
+// Editorial guide: Nadi Dosha: Meaning and Cancellation (article content lives in src/data/nadiDoshaArticle.ts)
+STATIC_ROUTES.push({
+  path: NADI_DOSHA_PATH,
+  title: NADI_DOSHA_TITLE,
+  description: NADI_DOSHA_DESCRIPTION,
+  heading: NADI_DOSHA_HEADING,
+  schemaType: 'Article',
+  ogImage: NADI_DOSHA_HERO_IMAGE,
+  contentHtml: NADI_DOSHA_CONTENT_HTML
 });
 
 // Add all 18 Encyclopedia Yogas with internal interlinks
