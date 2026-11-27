@@ -27,6 +27,14 @@ import {
   GUN_MILAN_BELOW_18_CONTENT_HTML
 } from '../src/data/gunMilanBelow18Article';
 import {
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH,
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_TITLE,
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_DESCRIPTION,
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HEADING,
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HERO_IMAGE,
+  KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_CONTENT_HTML
+} from '../src/data/kundliMatchingWithoutExactBirthTimeArticle';
+import {
   BHAKOOT_DOSHA_PATH,
   BHAKOOT_DOSHA_TITLE,
   BHAKOOT_DOSHA_DESCRIPTION,
@@ -167,6 +175,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: GUN_MILAN_BELOW_18_HERO_IMAGE,
   contentHtml: GUN_MILAN_BELOW_18_CONTENT_HTML
+});
+
+// Editorial guide: Kundli Matching Without an Exact Birth Time (article content lives in src/data/kundliMatchingWithoutExactBirthTimeArticle.ts)
+STATIC_ROUTES.push({
+  path: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH,
+  title: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_TITLE,
+  description: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_DESCRIPTION,
+  heading: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HEADING,
+  schemaType: 'Article',
+  ogImage: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HERO_IMAGE,
+  contentHtml: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_CONTENT_HTML
 });
 
 // Editorial guide: Bhakoot Dosha: Meaning (article content lives in src/data/bhakootDoshaArticle.ts)
