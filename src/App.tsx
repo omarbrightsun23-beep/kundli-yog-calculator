@@ -26,6 +26,12 @@ import {
   GUN_MILAN_BELOW_18_TITLE,
   GUN_MILAN_BELOW_18_DESCRIPTION
 } from './data/gunMilanBelow18Article';
+import { BhakootDoshaArticle } from './components/BhakootDoshaArticle';
+import {
+  BHAKOOT_DOSHA_PATH,
+  BHAKOOT_DOSHA_TITLE,
+  BHAKOOT_DOSHA_DESCRIPTION
+} from './data/bhakootDoshaArticle';
 import { NadiDoshaArticle } from './components/NadiDoshaArticle';
 import {
   NADI_DOSHA_PATH,
@@ -82,6 +88,7 @@ export default function App() {
   const [isShadiMuhuratRoute, setIsShadiMuhuratRoute] = useState<boolean>(false);
   const [isKundliMatchingScoreRoute, setIsKundliMatchingScoreRoute] = useState<boolean>(false);
   const [isGunMilanBelow18Route, setIsGunMilanBelow18Route] = useState<boolean>(false);
+  const [isBhakootDoshaRoute, setIsBhakootDoshaRoute] = useState<boolean>(false);
   const [isNadiDoshaRoute, setIsNadiDoshaRoute] = useState<boolean>(false);
 
   // Modals state
@@ -128,6 +135,7 @@ export default function App() {
       setIsShadiMuhuratRoute(path === SHADI_MUHURAT_PATH);
       setIsKundliMatchingScoreRoute(path === KUNDLI_MATCHING_SCORE_PATH);
       setIsGunMilanBelow18Route(path === GUN_MILAN_BELOW_18_PATH);
+      setIsBhakootDoshaRoute(path === BHAKOOT_DOSHA_PATH);
       setIsNadiDoshaRoute(path === NADI_DOSHA_PATH);
 
       if (path.startsWith('/yoga/')) {
@@ -238,6 +246,17 @@ export default function App() {
           title: GUN_MILAN_BELOW_18_TITLE,
           description: GUN_MILAN_BELOW_18_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${GUN_MILAN_BELOW_18_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === BHAKOOT_DOSHA_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: BHAKOOT_DOSHA_TITLE,
+          description: BHAKOOT_DOSHA_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${BHAKOOT_DOSHA_PATH}`,
           ogType: 'article'
         });
         return;
@@ -452,6 +471,8 @@ export default function App() {
           <KundliMatchingScoreArticle />
         ) : isGunMilanBelow18Route ? (
           <GunMilanBelow18Article />
+        ) : isBhakootDoshaRoute ? (
+          <BhakootDoshaArticle />
         ) : isNadiDoshaRoute ? (
           <NadiDoshaArticle />
         ) : (

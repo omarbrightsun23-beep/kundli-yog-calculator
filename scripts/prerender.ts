@@ -27,6 +27,14 @@ import {
   GUN_MILAN_BELOW_18_CONTENT_HTML
 } from '../src/data/gunMilanBelow18Article';
 import {
+  BHAKOOT_DOSHA_PATH,
+  BHAKOOT_DOSHA_TITLE,
+  BHAKOOT_DOSHA_DESCRIPTION,
+  BHAKOOT_DOSHA_HEADING,
+  BHAKOOT_DOSHA_HERO_IMAGE,
+  BHAKOOT_DOSHA_CONTENT_HTML
+} from '../src/data/bhakootDoshaArticle';
+import {
   NADI_DOSHA_PATH,
   NADI_DOSHA_TITLE,
   NADI_DOSHA_DESCRIPTION,
@@ -159,6 +167,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: GUN_MILAN_BELOW_18_HERO_IMAGE,
   contentHtml: GUN_MILAN_BELOW_18_CONTENT_HTML
+});
+
+// Editorial guide: Bhakoot Dosha: Meaning (article content lives in src/data/bhakootDoshaArticle.ts)
+STATIC_ROUTES.push({
+  path: BHAKOOT_DOSHA_PATH,
+  title: BHAKOOT_DOSHA_TITLE,
+  description: BHAKOOT_DOSHA_DESCRIPTION,
+  heading: BHAKOOT_DOSHA_HEADING,
+  schemaType: 'Article',
+  ogImage: BHAKOOT_DOSHA_HERO_IMAGE,
+  contentHtml: BHAKOOT_DOSHA_CONTENT_HTML
 });
 
 // Editorial guide: Nadi Dosha: Meaning and Cancellation (article content lives in src/data/nadiDoshaArticle.ts)
