@@ -35,6 +35,14 @@ import {
   KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_CONTENT_HTML
 } from '../src/data/kundliMatchingWithoutExactBirthTimeArticle';
 import {
+  MANGLIK_DOSHA_CHECK_CANCELLATION_PATH,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_HEADING,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_HERO_IMAGE,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_CONTENT_HTML
+} from '../src/data/manglikDoshaCheckCancellationArticle';
+import {
   BHAKOOT_DOSHA_PATH,
   BHAKOOT_DOSHA_TITLE,
   BHAKOOT_DOSHA_DESCRIPTION,
@@ -186,6 +194,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HERO_IMAGE,
   contentHtml: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_CONTENT_HTML
+});
+
+// Editorial guide: Manglik Dosha: How to Check Your Own Kundli, and the Full Cancellation Rules (article content lives in src/data/manglikDoshaCheckCancellationArticle.ts)
+STATIC_ROUTES.push({
+  path: MANGLIK_DOSHA_CHECK_CANCELLATION_PATH,
+  title: MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
+  description: MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION,
+  heading: MANGLIK_DOSHA_CHECK_CANCELLATION_HEADING,
+  schemaType: 'Article',
+  ogImage: MANGLIK_DOSHA_CHECK_CANCELLATION_HERO_IMAGE,
+  contentHtml: MANGLIK_DOSHA_CHECK_CANCELLATION_CONTENT_HTML
 });
 
 // Editorial guide: Bhakoot Dosha: Meaning (article content lives in src/data/bhakootDoshaArticle.ts)

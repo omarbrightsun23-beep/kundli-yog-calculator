@@ -32,6 +32,12 @@ import {
   KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_TITLE,
   KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_DESCRIPTION
 } from './data/kundliMatchingWithoutExactBirthTimeArticle';
+import { ManglikDoshaCheckCancellationArticle } from './components/ManglikDoshaCheckCancellationArticle';
+import {
+  MANGLIK_DOSHA_CHECK_CANCELLATION_PATH,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
+  MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION
+} from './data/manglikDoshaCheckCancellationArticle';
 import { BhakootDoshaArticle } from './components/BhakootDoshaArticle';
 import {
   BHAKOOT_DOSHA_PATH,
@@ -95,6 +101,7 @@ export default function App() {
   const [isKundliMatchingScoreRoute, setIsKundliMatchingScoreRoute] = useState<boolean>(false);
   const [isGunMilanBelow18Route, setIsGunMilanBelow18Route] = useState<boolean>(false);
   const [isKundliMatchingWithoutExactBirthTimeRoute, setIsKundliMatchingWithoutExactBirthTimeRoute] = useState<boolean>(false);
+  const [isManglikDoshaCheckCancellationRoute, setIsManglikDoshaCheckCancellationRoute] = useState<boolean>(false);
   const [isBhakootDoshaRoute, setIsBhakootDoshaRoute] = useState<boolean>(false);
   const [isNadiDoshaRoute, setIsNadiDoshaRoute] = useState<boolean>(false);
 
@@ -143,6 +150,7 @@ export default function App() {
       setIsKundliMatchingScoreRoute(path === KUNDLI_MATCHING_SCORE_PATH);
       setIsGunMilanBelow18Route(path === GUN_MILAN_BELOW_18_PATH);
       setIsKundliMatchingWithoutExactBirthTimeRoute(path === KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH);
+      setIsManglikDoshaCheckCancellationRoute(path === MANGLIK_DOSHA_CHECK_CANCELLATION_PATH);
       setIsBhakootDoshaRoute(path === BHAKOOT_DOSHA_PATH);
       setIsNadiDoshaRoute(path === NADI_DOSHA_PATH);
 
@@ -265,6 +273,17 @@ export default function App() {
           title: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_TITLE,
           description: KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === MANGLIK_DOSHA_CHECK_CANCELLATION_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
+          description: MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${MANGLIK_DOSHA_CHECK_CANCELLATION_PATH}`,
           ogType: 'article'
         });
         return;
@@ -492,6 +511,8 @@ export default function App() {
           <GunMilanBelow18Article />
         ) : isKundliMatchingWithoutExactBirthTimeRoute ? (
           <KundliMatchingWithoutExactBirthTimeArticle />
+        ) : isManglikDoshaCheckCancellationRoute ? (
+          <ManglikDoshaCheckCancellationArticle />
         ) : isBhakootDoshaRoute ? (
           <BhakootDoshaArticle />
         ) : isNadiDoshaRoute ? (
