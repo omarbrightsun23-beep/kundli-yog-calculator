@@ -38,6 +38,12 @@ import {
   MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
   MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION
 } from './data/manglikDoshaCheckCancellationArticle';
+import { CanManglikMarryNonManglikArticle } from './components/CanManglikMarryNonManglikArticle';
+import {
+  CAN_MANGLIK_MARRY_NON_MANGLIK_PATH,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION
+} from './data/canManglikMarryNonManglikArticle';
 import { BhakootDoshaArticle } from './components/BhakootDoshaArticle';
 import {
   BHAKOOT_DOSHA_PATH,
@@ -102,6 +108,7 @@ export default function App() {
   const [isGunMilanBelow18Route, setIsGunMilanBelow18Route] = useState<boolean>(false);
   const [isKundliMatchingWithoutExactBirthTimeRoute, setIsKundliMatchingWithoutExactBirthTimeRoute] = useState<boolean>(false);
   const [isManglikDoshaCheckCancellationRoute, setIsManglikDoshaCheckCancellationRoute] = useState<boolean>(false);
+  const [isCanManglikMarryNonManglikRoute, setIsCanManglikMarryNonManglikRoute] = useState<boolean>(false);
   const [isBhakootDoshaRoute, setIsBhakootDoshaRoute] = useState<boolean>(false);
   const [isNadiDoshaRoute, setIsNadiDoshaRoute] = useState<boolean>(false);
 
@@ -151,6 +158,7 @@ export default function App() {
       setIsGunMilanBelow18Route(path === GUN_MILAN_BELOW_18_PATH);
       setIsKundliMatchingWithoutExactBirthTimeRoute(path === KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH);
       setIsManglikDoshaCheckCancellationRoute(path === MANGLIK_DOSHA_CHECK_CANCELLATION_PATH);
+      setIsCanManglikMarryNonManglikRoute(path === CAN_MANGLIK_MARRY_NON_MANGLIK_PATH);
       setIsBhakootDoshaRoute(path === BHAKOOT_DOSHA_PATH);
       setIsNadiDoshaRoute(path === NADI_DOSHA_PATH);
 
@@ -284,6 +292,17 @@ export default function App() {
           title: MANGLIK_DOSHA_CHECK_CANCELLATION_TITLE,
           description: MANGLIK_DOSHA_CHECK_CANCELLATION_DESCRIPTION,
           canonicalUrl: `${DOMAIN}${MANGLIK_DOSHA_CHECK_CANCELLATION_PATH}`,
+          ogType: 'article'
+        });
+        return;
+      } else if (path === CAN_MANGLIK_MARRY_NON_MANGLIK_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE,
+          description: CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${CAN_MANGLIK_MARRY_NON_MANGLIK_PATH}`,
           ogType: 'article'
         });
         return;
@@ -513,6 +532,8 @@ export default function App() {
           <KundliMatchingWithoutExactBirthTimeArticle />
         ) : isManglikDoshaCheckCancellationRoute ? (
           <ManglikDoshaCheckCancellationArticle />
+        ) : isCanManglikMarryNonManglikRoute ? (
+          <CanManglikMarryNonManglikArticle />
         ) : isBhakootDoshaRoute ? (
           <BhakootDoshaArticle />
         ) : isNadiDoshaRoute ? (

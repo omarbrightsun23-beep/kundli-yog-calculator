@@ -43,6 +43,14 @@ import {
   MANGLIK_DOSHA_CHECK_CANCELLATION_CONTENT_HTML
 } from '../src/data/manglikDoshaCheckCancellationArticle';
 import {
+  CAN_MANGLIK_MARRY_NON_MANGLIK_PATH,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_HEADING,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_HERO_IMAGE,
+  CAN_MANGLIK_MARRY_NON_MANGLIK_CONTENT_HTML
+} from '../src/data/canManglikMarryNonManglikArticle';
+import {
   BHAKOOT_DOSHA_PATH,
   BHAKOOT_DOSHA_TITLE,
   BHAKOOT_DOSHA_DESCRIPTION,
@@ -205,6 +213,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: MANGLIK_DOSHA_CHECK_CANCELLATION_HERO_IMAGE,
   contentHtml: MANGLIK_DOSHA_CHECK_CANCELLATION_CONTENT_HTML
+});
+
+// Editorial guide: Can a Manglik Marry a Non-Manglik? The Decision Tree (article content lives in src/data/canManglikMarryNonManglikArticle.ts)
+STATIC_ROUTES.push({
+  path: CAN_MANGLIK_MARRY_NON_MANGLIK_PATH,
+  title: CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE,
+  description: CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION,
+  heading: CAN_MANGLIK_MARRY_NON_MANGLIK_HEADING,
+  schemaType: 'Article',
+  ogImage: CAN_MANGLIK_MARRY_NON_MANGLIK_HERO_IMAGE,
+  contentHtml: CAN_MANGLIK_MARRY_NON_MANGLIK_CONTENT_HTML
 });
 
 // Editorial guide: Bhakoot Dosha: Meaning (article content lives in src/data/bhakootDoshaArticle.ts)
