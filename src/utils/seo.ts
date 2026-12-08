@@ -27,13 +27,14 @@ export const DEFAULT_SEO: SEOProps = {
 
 /**
  * Document title for a yoga encyclopedia page.
- * Some encyclopedia names already contain "in Kundli" (e.g. "Raj Yoga in Kundli"),
- * so the suffix is only appended when it is not already present — this prevents
- * doubled titles such as "Raj Yoga in Kundli in Kundli — ...".
- * Mirrors the clean-title logic in scripts/prerender.ts so the static HTML and
- * the in-app title can never drift apart.
+ * Uses the entry's hand-written metaTitle (unique per yoga, ≤60 chars) so the
+ * in-app title matches the prerendered static HTML exactly. The name-based
+ * fallback only guards against a future entry missing its metaTitle; its
+ * "in Kundli" suffix is appended only when not already present in the name,
+ * preventing doubled titles such as "Raj Yoga in Kundli in Kundli — ...".
  */
-export function yogaDocumentTitle(article: { name: string }): string {
+export function yogaDocumentTitle(article: { name: string; metaTitle?: string }): string {
+  if (article.metaTitle) return article.metaTitle;
   return article.name.includes('Kundli')
     ? `${article.name} — Formation, Meaning & Activation | KundliYog`
     : `${article.name} in Kundli — Formation, Meaning & Activation | KundliYog`;

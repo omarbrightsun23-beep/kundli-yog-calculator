@@ -170,7 +170,7 @@ export default function App() {
           setActiveYogaArticle(article);
           updatePageSEO({
             title: yogaDocumentTitle(article),
-            description: `${article.formationRule} ${article.shlokaSummary} Classical source: ${article.classicalSource}.`,
+            description: article.metaDescription,
             canonicalUrl: `${DOMAIN}/yoga/${article.slug}`,
             ogType: 'article'
           });
@@ -419,7 +419,7 @@ export default function App() {
     window.history.pushState({}, '', `/yoga/${slug}`);
     updatePageSEO({
       title: yogaDocumentTitle(article),
-      description: `${article.formationRule} ${article.shlokaSummary} Classical source: ${article.classicalSource}.`,
+      description: article.metaDescription,
       canonicalUrl: `${DOMAIN}/yoga/${article.slug}`,
       ogType: 'article'
     });

@@ -250,9 +250,7 @@ STATIC_ROUTES.push({
 
 // Add all 18 Encyclopedia Yogas with internal interlinks
 for (const yoga of YOGA_ENCYCLOPEDIA) {
-  const cleanTitle = yoga.name.includes('Kundli')
-    ? `${yoga.name} — Formation, Meaning & Activation | KundliYog`
-    : `${yoga.name} in Kundli — Formation, Meaning & Activation | KundliYog`;
+  const cleanTitle = yoga.metaTitle;
 
   // Compute 3-4 related yogas for internal link crawling
   const relatedYogas = YOGA_ENCYCLOPEDIA
@@ -271,7 +269,7 @@ for (const yoga of YOGA_ENCYCLOPEDIA) {
   STATIC_ROUTES.push({
     path: `/yoga/${yoga.slug}`,
     title: cleanTitle,
-    description: `Complete classical guide to ${yoga.name} (${yoga.sanskritName}) in Vedic Astrology. Learn formation rules, planetary combinations, cancelation factors (Yoga Bhanga), and Dasha timing.`,
+    description: yoga.metaDescription,
     heading: `${yoga.name} (${yoga.sanskritName})`,
     schemaType: 'Article',
     contentHtml: `
