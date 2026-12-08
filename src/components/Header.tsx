@@ -1,68 +1,71 @@
-import React from 'react';
-import { Compass } from 'lucide-react';
+import React, { useState } from 'react';
+import { Compass, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
+  onGoHome: () => void;
   onScrollToCalculator: () => void;
   onScrollToYogaDirectory: () => void;
+  onGoToSection: (sectionId: string) => void;
+  onOpenAbout: () => void;
+  onOpenContact: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onScrollToCalculator, onScrollToYogaDirectory }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onGoHome,
+  onScrollToCalculator,
+  onScrollToYogaDirectory,
+  onGoToSection,
+  onOpenAbout,
+  onOpenContact
+}) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const navItems: Array<{ id: string; label: string; onSelect: () => void }> = [
+    { id: 'nav-yoga-checker', label: 'Kundli Yog Calculator', onSelect: onScrollToCalculator },
+    { id: 'nav-classical-guide', label: 'Classical Yogas Directory', onSelect: onScrollToYogaDirectory },
+    { id: 'nav-how-it-works', label: 'How It Works', onSelect: () => onGoToSection('how-it-works') },
+    { id: 'nav-faq', label: 'FAQ', onSelect: () => onGoToSection('faq') },
+    { id: 'nav-about', label: 'About', onSelect: onOpenAbout },
+    { id: 'nav-contact', label: 'Contact', onSelect: onOpenContact }
+  ];
+
+  const handleMobileSelect = (onSelect: () => void) => {
+    setIsMobileMenuOpen(false);
+    onSelect();
+  };
+
   return (
     <header className="w-full">
       {/* Main Nav Header */}
-      <nav 
-        id="main-navigation" 
+      <nav
+        id="main-navigation"
         className="border-b border-[#E2DCB9] bg-white sticky top-0 z-40 transition-colors shadow-xs"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <BrandLogo 
-            variant="full" 
-            size="md" 
-            onClick={onScrollToCalculator} 
+          <BrandLogo
+            variant="full"
+            size="md"
+            onClick={onGoHome}
             className="hover:opacity-90 transition cursor-pointer"
           />
 
-          <div className="hidden md:flex items-center space-x-7 text-sm text-[#2C3138] font-semibold">
-            <a 
-              id="nav-yoga-checker"
-              href="#calculator"
-              onClick={(e) => {
-                e.preventDefault();
-                onScrollToCalculator();
-              }} 
-              className="hover:text-[#003865] transition-colors cursor-pointer"
-            >
-              Kundli Yog Calculator
-            </a>
-            <a 
-              id="nav-classical-guide"
-              href="#yoga-directory"
-              onClick={(e) => {
-                e.preventDefault();
-                onScrollToYogaDirectory();
-              }} 
-              className="hover:text-[#003865] transition-colors cursor-pointer"
-            >
-              Classical Yogas Directory
-            </a>
-            <a 
-              id="nav-how-it-works"
-              href="#how-it-works" 
-              className="hover:text-[#003865] transition-colors"
-            >
-              How It Works
-            </a>
-            <a 
-              id="nav-faq"
-              href="#faq" 
-              className="hover:text-[#003865] transition-colors"
-            >
-              FAQ
-            </a>
+          {/* Desktop navigation */}
+          <div className="hidden md:flex items-center space-x-6 text-sm text-[#2C3138] font-semibold">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                id={item.id}
+                type="button"
+                onClick={item.onSelect}
+                className="hover:text-[#003865] transition-colors cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <button
               id="header-cta-btn"
               onClick={onScrollToCalculator}
@@ -72,10 +75,41 @@ export const Header: React.FC<HeaderProps> = ({ onScrollToCalculator, onScrollTo
               <span className="hidden xs:inline">Check My Chart</span>
               <span className="xs:hidden">Calculate</span>
             </button>
+
+            {/* Mobile menu toggle */}
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              className="md:hidden p-2 rounded-xl border border-[#E2DCB9] bg-[#FAF8F2] text-[#003865] hover:bg-[#EFE6C8] transition cursor-pointer"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile navigation panel */}
+        {isMobileMenuOpen && (
+          <div id="mobile-navigation" className="md:hidden border-t border-[#E2DCB9] bg-white">
+            <ul className="px-4 py-3 space-y-1 text-sm font-semibold text-[#2C3138]">
+              {navItems.map((item) => (
+                <li key={`mobile-${item.id}`}>
+                  <button
+                    id={`mobile-${item.id}`}
+                    type="button"
+                    onClick={() => handleMobileSelect(item.onSelect)}
+                    className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#FAF8F2] hover:text-[#003865] transition cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
     </header>
   );
 };
-

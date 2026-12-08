@@ -56,12 +56,12 @@ import {
   NADI_DOSHA_TITLE,
   NADI_DOSHA_DESCRIPTION
 } from './data/nadiDoshaArticle';
-import { GoogleAd } from './components/GoogleAd';
+import { YogaArticlePage } from './components/YogaArticlePage';
 import { Footer } from './components/Footer';
 import { BirthInput, ChartAnalysis, DashaPeriod } from './types/astrology';
 import { useTheme } from './context/ThemeContext';
 import { YOGA_ENCYCLOPEDIA, YogaArticle } from './data/yogaEncyclopedia';
-import { updatePageSEO, DEFAULT_SEO, DOMAIN } from './utils/seo';
+import { updatePageSEO, DEFAULT_SEO, DOMAIN, yogaDocumentTitle } from './utils/seo';
 import {
   getJulianDay,
   calculatePlanetaryPositions,
@@ -169,7 +169,7 @@ export default function App() {
           setIsNotFoundRoute(false);
           setActiveYogaArticle(article);
           updatePageSEO({
-            title: `${article.name} in Kundli — Formation, Meaning & Activation | KundliYog`,
+            title: yogaDocumentTitle(article),
             description: `${article.formationRule} ${article.shlokaSummary} Classical source: ${article.classicalSource}.`,
             canonicalUrl: `${DOMAIN}/yoga/${article.slug}`,
             ogType: 'article'
@@ -355,57 +355,105 @@ export default function App() {
     return () => window.removeEventListener('popstate', handleLocationChange);
   }, []);
 
-  const handleScrollToCalculator = () => {
-    const el = document.getElementById('calculator');
+  // Reset every route flag and return the URL to the homepage. Used whenever a
+  // header/footer action targets a homepage section from another route
+  // (a standalone yoga page, an editorial article, or a policy route).
+  const resetToHomeRoute = () => {
+    setIsNotFoundRoute(false);
+    setActiveYogaArticle(null);
+    setActivePolicyModal(null);
+    setIsShadiMuhuratRoute(false);
+    setIsKundliMatchingScoreRoute(false);
+    setIsGunMilanBelow18Route(false);
+    setIsKundliMatchingWithoutExactBirthTimeRoute(false);
+    setIsManglikDoshaCheckCancellationRoute(false);
+    setIsCanManglikMarryNonManglikRoute(false);
+    setIsBhakootDoshaRoute(false);
+    setIsNadiDoshaRoute(false);
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    updatePageSEO(DEFAULT_SEO);
+  };
+
+  const scrollToElementById = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleGoHome = () => {
+    if (window.location.pathname !== '/') {
+      resetToHomeRoute();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleScrollToCalculator = () => {
+    const needsHome = window.location.pathname !== '/';
+    if (needsHome) resetToHomeRoute();
+    setTimeout(() => scrollToElementById('calculator'), needsHome ? 100 : 0);
   };
 
   const handleScrollToYogaDirectory = () => {
-    const el = document.getElementById('yoga-directory');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    const needsHome = window.location.pathname !== '/';
+    if (needsHome) resetToHomeRoute();
+    setTimeout(() => scrollToElementById('yoga-directory'), needsHome ? 100 : 0);
   };
 
+  const handleGoToSection = (sectionId: string) => {
+    const needsHome = window.location.pathname !== '/';
+    if (needsHome) resetToHomeRoute();
+    setTimeout(() => scrollToElementById(sectionId), needsHome ? 100 : 0);
+  };
+
+  // Navigate to a yoga's dedicated standalone page at /yoga/<slug>. The full
+  // homepage is NOT rendered underneath — App swaps <main> to YogaArticlePage.
   const handleNavigateToYogaSlug = (slug: string) => {
     const article = YOGA_ENCYCLOPEDIA.find((a) => a.slug === slug);
-    if (article) {
-      setActiveYogaArticle(article);
-      window.history.pushState({}, '', `/yoga/${slug}`);
-      updatePageSEO({
-        title: `${article.name} in Kundli — Formation, Meaning & Activation | KundliYog`,
-        description: `${article.formationRule} ${article.shlokaSummary} Classical source: ${article.classicalSource}.`,
-        canonicalUrl: `${DOMAIN}/yoga/${article.slug}`,
-        ogType: 'article'
-      });
-    }
-
-    const el = document.getElementById(`encyclopedia-card-${slug}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('ring-2', 'ring-amber-400');
-      setTimeout(() => {
-        el.classList.remove('ring-2', 'ring-amber-400');
-      }, 2500);
-    } else {
-      handleScrollToYogaDirectory();
-    }
+    if (!article) return;
+    setIsNotFoundRoute(false);
+    setActivePolicyModal(null);
+    setActiveYogaArticle(article);
+    window.history.pushState({}, '', `/yoga/${slug}`);
+    updatePageSEO({
+      title: yogaDocumentTitle(article),
+      description: `${article.formationRule} ${article.shlokaSummary} Classical source: ${article.classicalSource}.`,
+      canonicalUrl: `${DOMAIN}/yoga/${article.slug}`,
+      ogType: 'article'
+    });
+    window.scrollTo({ top: 0 });
   };
 
-  const handleCloseYogaArticle = () => {
+  // From a standalone yoga page: return to the homepage encyclopedia directory
+  // (a deliberate landing section, not wherever the scroll position happened to be).
+  const handleBackToYogaDirectory = () => {
     setActiveYogaArticle(null);
     if (window.location.pathname.startsWith('/yoga/')) {
       window.history.pushState({}, '', '/');
       updatePageSEO(DEFAULT_SEO);
     }
+    setTimeout(() => scrollToElementById('yoga-directory'), 100);
+  };
+
+  // From a standalone yoga page: go to the homepage calculator.
+  const handleCheckInCalculatorFromYoga = () => {
+    setActiveYogaArticle(null);
+    if (window.location.pathname.startsWith('/yoga/')) {
+      window.history.pushState({}, '', '/');
+      updatePageSEO(DEFAULT_SEO);
+    }
+    setTimeout(() => scrollToElementById('calculator'), 100);
   };
 
   const handleOpenPolicyModal = (
     type: 'privacy' | 'terms' | 'disclaimer' | 'about' | 'contact' | 'sitemap'
   ) => {
     setIsNotFoundRoute(false);
+    // Policy pages are modals over the homepage — leave any standalone yoga
+    // page so the modal never floats above the wrong route's content.
+    setActiveYogaArticle(null);
     setActivePolicyModal(type);
     const pathMap: Record<string, string> = {
       about: '/about-us',
@@ -465,17 +513,20 @@ export default function App() {
         window.location.pathname
       )
     ) {
-      window.history.pushState({}, '', '/');
-      updatePageSEO(DEFAULT_SEO);
+      resetToHomeRoute();
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#FAF8F2] text-[#003865] selection:bg-[#EFE6C8] selection:text-[#003865]">
       {/* HEADER */}
-      <Header 
-        onScrollToCalculator={handleScrollToCalculator} 
+      <Header
+        onGoHome={handleGoHome}
+        onScrollToCalculator={handleScrollToCalculator}
         onScrollToYogaDirectory={handleScrollToYogaDirectory}
+        onGoToSection={handleGoToSection}
+        onOpenAbout={() => handleOpenPolicyModal('about')}
+        onOpenContact={() => handleOpenPolicyModal('contact')}
       />
 
       <main className="flex-grow">
@@ -538,6 +589,13 @@ export default function App() {
           <BhakootDoshaArticle />
         ) : isNadiDoshaRoute ? (
           <NadiDoshaArticle />
+        ) : activeYogaArticle ? (
+          <YogaArticlePage
+            article={activeYogaArticle}
+            onNavigateToYoga={handleNavigateToYogaSlug}
+            onCheckInCalculator={handleCheckInCalculatorFromYoga}
+            onBackToDirectory={handleBackToYogaDirectory}
+          />
         ) : (
           <>
             {/* HERO SECTION */}
@@ -581,13 +639,6 @@ export default function App() {
                 />
               </div>
             </section>
-
-        {/* GOOGLE ADSENSE PLACEMENT 1: BELOW CALCULATOR */}
-        <GoogleAd
-          placementId="ad-below-calculator"
-          slot="8291047201"
-          className="my-4 sm:my-6"
-        />
 
         {/* HOW IT WORKS / EDUCATIONAL SECTION */}
         <section id="how-it-works" className="max-w-5xl mx-auto px-4 py-8">
@@ -755,11 +806,7 @@ export default function App() {
         <PSEOYogaDirectory
           onSelectYogaForTesting={(yogaName) => handleScrollToCalculator()}
           onScrollToCalculator={handleScrollToCalculator}
-          activeArticle={activeYogaArticle}
-          onSelectArticle={(art) => {
-            if (art) handleNavigateToYogaSlug(art.slug);
-            else handleCloseYogaArticle();
-          }}
+          onSelectArticle={(art) => handleNavigateToYogaSlug(art.slug)}
         />
 
         {/* SEMANTIC YOGA KNOWLEDGE ARCHITECTURE & PROGRAMMATIC SILOS */}
@@ -784,13 +831,6 @@ export default function App() {
         >
           <FAQSection />
         </Suspense>
-
-        {/* GOOGLE ADSENSE PLACEMENT 2: JUST BEFORE FOOTER */}
-        <GoogleAd
-          placementId="ad-before-footer"
-          slot="4920185739"
-          className="my-8 sm:my-10"
-        />
           </>
         )}
       </main>
