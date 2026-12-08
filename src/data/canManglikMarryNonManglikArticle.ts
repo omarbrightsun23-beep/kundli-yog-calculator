@@ -6,7 +6,7 @@ export const CAN_MANGLIK_MARRY_NON_MANGLIK_PATH = '/can-manglik-marry-non-mangli
 export const CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE =
   'Can a Manglik Marry a Non-Manglik? The Decision Tree';
 export const CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION =
-  'Can a Manglik marry a non-Manglik? Walk the decision tree: Lagna, Moon and Venus checks, cancellations, guna score and the 7th house — then decide.';
+  'Can a Manglik marry a non-Manglik? Walk the full decision tree: Lagna, Moon and Venus checks, cancellations, guna score and the 7th house — then decide.';
 export const CAN_MANGLIK_MARRY_NON_MANGLIK_HEADING =
   'Can a Manglik Marry a Non-Manglik? The Decision Tree';
 

@@ -191,7 +191,7 @@ export default function App() {
         setActivePolicyModal('about');
         updatePageSEO({
           title: 'About KundliYog — Classical Vedic Astrology Heritage & Ephemeris',
-          description: 'Learn about KundliYog and our dedication to Parashari Jyotish principles, Chitrapaksha Lahiri ephemeris, and 100% client-side privacy.',
+          description: 'About KundliYog: a classical Vedic astrology project built on Parashari Jyotish principles, Chitrapaksha Lahiri ephemeris accuracy and full client-side privacy.',
           canonicalUrl: `${DOMAIN}/about-us`
         });
         return;
@@ -200,7 +200,7 @@ export default function App() {
         setActivePolicyModal('privacy');
         updatePageSEO({
           title: 'Privacy Policy — 100% Client-Side Ephemeris & Zero Storage | KundliYog',
-          description: 'Read the KundliYog privacy policy: zero database persistence of user birth details, zero tracking cookies, pure client-side Jyotish calculations.',
+          description: 'Read the KundliYog privacy policy: birth details never leave your browser, with zero database storage, zero tracking cookies and client-side calculations.',
           canonicalUrl: `${DOMAIN}/privacy-policy`
         });
         return;
@@ -209,7 +209,7 @@ export default function App() {
         setActivePolicyModal('terms');
         updatePageSEO({
           title: 'Terms & Conditions — KundliYog Vedic Astrology',
-          description: 'Terms and conditions for utilizing KundliYog free Vedic astrology analysis and ephemeris calculators.',
+          description: 'Terms and conditions for using KundliYog free Vedic astrology services: calculator access, educational yoga analysis, ephemeris data and user responsibilities.',
           canonicalUrl: `${DOMAIN}/terms-and-conditions`
         });
         return;
@@ -218,7 +218,7 @@ export default function App() {
         setActivePolicyModal('disclaimer');
         updatePageSEO({
           title: 'Astrological Guidance Disclaimer — KundliYog',
-          description: 'Astrological guidance disclaimer for KundliYog horoscope calculations and yoga evaluations.',
+          description: 'Astrological guidance disclaimer for KundliYog: horoscope calculations and yoga evaluations offer guidance from classical texts, not professional advice.',
           canonicalUrl: `${DOMAIN}/disclaimer`
         });
         return;
@@ -227,7 +227,7 @@ export default function App() {
         setActivePolicyModal('contact');
         updatePageSEO({
           title: 'Contact Us — KundliYog Astrology Research & Support',
-          description: 'Contact the KundliYog research team for classical Jyotish feedback, ephemeris inquiries, and educational collaborations.',
+          description: 'Contact the KundliYog research and support team for classical Jyotish feedback, ephemeris questions, correction requests and educational collaborations.',
           canonicalUrl: `${DOMAIN}/contact-us`
         });
         return;
@@ -236,7 +236,7 @@ export default function App() {
         setActivePolicyModal('sitemap');
         updatePageSEO({
           title: 'Complete Sitemap — KundliYog Vedic Astrology Directory',
-          description: 'Explore the full sitemap of classical yogas, doshas, ephemeris calculations, and Vedic astrology resources on KundliYog.',
+          description: 'Browse the KundliYog sitemap directory: all classical yoga guides, dosha explainers, matching articles, ephemeris calculators and policy pages on the site.',
           canonicalUrl: `${DOMAIN}/sitemap`
         });
         return;
@@ -467,32 +467,32 @@ export default function App() {
     const seoMap: Record<string, { title: string; description: string; canonicalUrl: string }> = {
       about: {
         title: 'About KundliYog — Classical Vedic Astrology Heritage & Ephemeris',
-        description: 'Learn about KundliYog and our dedication to Parashari Jyotish principles, Chitrapaksha Lahiri ephemeris, and 100% client-side privacy.',
+        description: 'About KundliYog: a classical Vedic astrology project built on Parashari Jyotish principles, Chitrapaksha Lahiri ephemeris accuracy and full client-side privacy.',
         canonicalUrl: `${DOMAIN}/about-us`
       },
       contact: {
         title: 'Contact Us — KundliYog Astrology Research & Support',
-        description: 'Contact the KundliYog research team for classical Jyotish feedback, ephemeris inquiries, and educational collaborations.',
+        description: 'Contact the KundliYog research and support team for classical Jyotish feedback, ephemeris questions, correction requests and educational collaborations.',
         canonicalUrl: `${DOMAIN}/contact-us`
       },
       privacy: {
         title: 'Privacy Policy — 100% Client-Side Ephemeris & Zero Storage | KundliYog',
-        description: 'Read the KundliYog privacy policy: zero database persistence of user birth details, zero tracking cookies, pure client-side Jyotish calculations.',
+        description: 'Read the KundliYog privacy policy: birth details never leave your browser, with zero database storage, zero tracking cookies and client-side calculations.',
         canonicalUrl: `${DOMAIN}/privacy-policy`
       },
       terms: {
         title: 'Terms & Conditions — KundliYog Vedic Astrology',
-        description: 'Terms and conditions for utilizing KundliYog free Vedic astrology analysis and ephemeris calculators.',
+        description: 'Terms and conditions for using KundliYog free Vedic astrology services: calculator access, educational yoga analysis, ephemeris data and user responsibilities.',
         canonicalUrl: `${DOMAIN}/terms-and-conditions`
       },
       disclaimer: {
         title: 'Astrological Guidance Disclaimer — KundliYog',
-        description: 'Astrological guidance disclaimer for KundliYog horoscope calculations and yoga evaluations.',
+        description: 'Astrological guidance disclaimer for KundliYog: horoscope calculations and yoga evaluations offer guidance from classical texts, not professional advice.',
         canonicalUrl: `${DOMAIN}/disclaimer`
       },
       sitemap: {
         title: 'Complete Sitemap — KundliYog Vedic Astrology Directory',
-        description: 'Explore the full sitemap of classical yogas, doshas, ephemeris calculations, and Vedic astrology resources on KundliYog.',
+        description: 'Browse the KundliYog sitemap directory: all classical yoga guides, dosha explainers, matching articles, ephemeris calculators and policy pages on the site.',
         canonicalUrl: `${DOMAIN}/sitemap`
       }
     };

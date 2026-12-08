@@ -6,7 +6,7 @@ export const KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH = '/kundli-matching-w
 export const KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_TITLE =
   'Kundli Matching Without an Exact Birth Time: What Still Works, What Moves, and Honest Limits';
 export const KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_DESCRIPTION =
-  'Kundli matching without exact birth time: what the Moon still gives you, what needs the Lagna, and how to read a score as a range, not a point.';
+  'Kundli matching without exact birth time: what the Moon still gives you today, what needs the Lagna, and how to read a score as a range, not a fixed point.';
 export const KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_HEADING =
   'Kundli Matching Without an Exact Birth Time: What Still Works, What Moves, and Honest Limits';
 

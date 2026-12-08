@@ -14,7 +14,7 @@ export interface SEOProps {
 }
 
 export const DEFAULT_TITLE = 'Kundli Yog — Free Vedic Kundli Yog Calculator & Chart Analyzer';
-export const DEFAULT_DESCRIPTION = 'Free online Kundli Yog calculator and analyzer. Discover and check all auspicious Kundli Yog combinations in your birth chart with Lahiri Sidereal ephemeris, planetary strength scoring, and Vimshottari Dasha timeline.';
+export const DEFAULT_DESCRIPTION = 'Free Kundli Yog calculator and chart analyzer: discover Raj Yoga, Dhan Yoga and Panch Mahapurusha combinations in your Vedic birth chart with Lahiri precision.';
 export const DOMAIN = 'https://www.kundliyogcalculator.com';
 
 export const DEFAULT_SEO: SEOProps = {

@@ -6,7 +6,7 @@ export const KUNDLI_MATCHING_SCORE_PATH = '/kundli-matching-score-meaning';
 export const KUNDLI_MATCHING_SCORE_TITLE =
   'Kundli Matching Score Meaning: Is 18/36 Good? Is 24/36 Good? Every Score Band Explained';
 export const KUNDLI_MATCHING_SCORE_DESCRIPTION =
-  'Kundli matching score meaning explained: is 18/36 good, is 24/36 good, every gun milan band, the 8 kootas, and where your points went.';
+  'Kundli matching score meaning explained: is 18/36 good, is 24/36 good, every gun milan band, the 8 kootas, and where your lost points actually went today.';
 export const KUNDLI_MATCHING_SCORE_HEADING =
   'Kundli Matching Score Meaning: Is 18/36 Good? Is 24/36 Good? Every Score Band Explained';
 

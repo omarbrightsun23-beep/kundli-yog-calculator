@@ -6,7 +6,7 @@ export const GUN_MILAN_BELOW_18_PATH = '/gun-milan-below-18';
 export const GUN_MILAN_BELOW_18_TITLE =
   'Gun Milan Below 18: Can We Still Marry? What to Check Before Deciding';
 export const GUN_MILAN_BELOW_18_DESCRIPTION =
-  'Gun milan below 18: can you still marry? Which dosha zeros can be cancelled, the Nadi and Bhakoot checks, and what to check before deciding.';
+  'Gun milan below 18: can you still marry? Which dosha zeros can be cancelled, the Nadi and Bhakoot checks, and what to check before deciding on marriage.';
 export const GUN_MILAN_BELOW_18_HEADING =
   'Gun Milan Below 18: Can We Still Marry? What to Check Before Deciding';
 
