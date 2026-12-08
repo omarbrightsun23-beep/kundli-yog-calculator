@@ -53,6 +53,10 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
   onBackToDirectory
 }) => {
   const relatedYogas = getRelatedYogas(article);
+  // Short name for the calculator CTA heading: encyclopedia names already end
+  // in "in Kundli" (e.g. "Raj Yoga in Kundli"), so appending "in Your Own
+  // Kundli" read clumsily ("Check Raj Yoga in Kundli in Your Own Kundli").
+  const ctaName = article.name.replace(/\s+in Kundli$/i, '');
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
@@ -203,7 +207,7 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
         <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-white border border-[#E2DCB9] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-[#003865] font-cinzel">
-              Check {article.name} in Your Own Kundli
+              Check {ctaName} in Your Own Kundli
             </h2>
             <p className="text-xs sm:text-sm text-[#828892] mt-1 font-normal leading-relaxed">
               Enter your birth date, time, and place in the free Kundli Yog Calculator to see whether

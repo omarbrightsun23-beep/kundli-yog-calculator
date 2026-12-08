@@ -1,0 +1,33 @@
+# Kundli Yog Calculator (https://www.kundliyogcalculator.com)
+> Classical Vedic Astrology (Jyotish) Ephemeris and Kundli Yog Calculator & Encyclopedia
+
+Kundli Yog Calculator is a free, privacy-first Vedic Astrology platform computing auspicious and inauspicious planetary alignments (Yogas & Doshas) according to classical Brihat Parashara Hora Shastra principles using the Chitrapaksha Lahiri Sidereal Ayanamsa.
+
+## Primary Tools & Calculators
+- [Kundli Yog Calculator](https://www.kundliyogcalculator.com/#calculator): Interactive birth chart calculator with planetary longitude ephemeris, house cusp analysis, yoga strength meters, and Vimshottari Dasha timeline.
+
+## Classical Parashari Yoga Encyclopedia
+- [Raj Yoga in Kundli (राजयोग (सम्पूर्ण विश्लेषण))](https://www.kundliyogcalculator.com/yoga/raj-yoga): Connection (conjunction, mutual 7th drishti aspect, or Parivartana sign exchange) between the rulers of the Kendra houses (Vishnu sthanas of action) and Trikona houses (Lakshmi sthanas of fortune).
+- [Dhan Yoga (Wealth Combinations) (धन योग (समृद्धि एवं कोष))](https://www.kundliyogcalculator.com/yoga/dhan-yoga): Strong associations between the 2nd house of accumulated wealth, 11th house of income/recurring cash flows, 5th house of intellect/speculation, and 9th house of divine grace.
+- [Gajakesari Yoga (गजकेसरी योग)](https://www.kundliyogcalculator.com/yoga/gajakesari-yoga): Jupiter occupies a Kendra house (1st, 4th, 7th, or 10th) from the natal Moon.
+- [Budhaditya Yoga (बुधादित्य योग)](https://www.kundliyogcalculator.com/yoga/budhaditya-yoga): Sun and Mercury conjunct in the same zodiac sign (rasi), without excessive combustion.
+- [Dharma-Karma Adhipati Raj Yoga (धर्म-कर्माधिपति राजयोग)](https://www.kundliyogcalculator.com/yoga/dharma-karma-adhipati-raj-yoga): Lords of the 9th and 10th houses establish a Sambandha: mutual conjunction, mutual aspect (drishti), or Parivartana (sign exchange).
+- [Ruchaka Yoga (रुचक योग)](https://www.kundliyogcalculator.com/yoga/ruchaka-yoga): Mars resides in a cardinal Kendra house (1, 4, 7, 10) in its own sign (Aries, Scorpio) or exaltation sign (Capricorn).
+- [Bhadra Yoga (भद्र योग)](https://www.kundliyogcalculator.com/yoga/bhadra-yoga): Mercury occupies a Kendra house (1, 4, 7, 10) in Gemini (own sign) or Virgo (own/exalted sign).
+- [Hamsa Yoga (हंस योग)](https://www.kundliyogcalculator.com/yoga/hamsa-yoga): Jupiter occupies a Kendra house (1, 4, 7, 10) in Sagittarius, Pisces (own signs), or Cancer (exaltation).
+- [Malavya Yoga (मालव्य योग)](https://www.kundliyogcalculator.com/yoga/malavya-yoga): Venus resides in a Kendra house (1, 4, 7, 10) in Taurus, Libra (own signs), or Pisces (exaltation).
+- [Sasa Yoga (शश योग)](https://www.kundliyogcalculator.com/yoga/sasa-yoga): Saturn resides in a Kendra house (1, 4, 7, 10) in Capricorn, Aquarius (own signs), or Libra (exaltation).
+- [Maha Dhan Yoga (महा धन योग)](https://www.kundliyogcalculator.com/yoga/maha-dhan-yoga): Association or mutual exchange between the lord of the 2nd house (treasury) and 11th house (recurring cash flows), or both placed in Kendra/Trikona.
+- [Chandra-Mangal Yoga (चन्द्र-मंगल योग)](https://www.kundliyogcalculator.com/yoga/chandra-mangal-yoga): Moon and Mars are conjunct in the same sign, or in mutual 7th aspect from one another.
+- [Neech Bhanga Raj Yoga (नीचभंग राजयोग)](https://www.kundliyogcalculator.com/yoga/neech-bhanga-raj-yoga): A debilitated planet has its sign dispositor or exaltation lord situated in a Kendra house from the Lagna or Moon.
+- [Vipreet Raj Yoga (विपरीत राजयोग)](https://www.kundliyogcalculator.com/yoga/vipreet-raj-yoga): Lords of dusthana houses (6, 8, 12) occupy dusthana houses without association with benefic lords.
+- [Amala Yoga (अमला योग)](https://www.kundliyogcalculator.com/yoga/amala-yoga): Only natural benefics (Jupiter, Venus, Mercury) occupy the 10th house from the Lagna or Moon.
+- [Vasumati Yoga (वसुमति योग)](https://www.kundliyogcalculator.com/yoga/vasumati-yoga): Natural benefics (Jupiter, Venus, Mercury) are positioned in Upachaya houses (3rd, 6th, 10th, 11th) from Lagna or Moon.
+- [Lakshmi Yoga (लक्ष्मी योग (धन एवं ऐश्वर्य))](https://www.kundliyogcalculator.com/yoga/lakshmi-yoga): The 9th house lord occupies a Kendra or Trikona house in its own or exaltation sign, while Venus is strong and well-placed in Kendra/Trikona.
+- [Kemdrum Yoga & Cancellation Rules (केमद्रुम योग एवं भंग नियम)](https://www.kundliyogcalculator.com/yoga/kemdrum-yoga): Formed when there are no planets (excluding Sun, Rahu, and Ketu) in the 2nd and 12th houses from the Moon. However, if any planet occupies a Kendra from the Lagna or Moon, Kemdrum Bhanga (cancellation) occurs.
+
+## Core Information & Legal
+- [About Us](https://www.kundliyogcalculator.com/about-us): Mission, Chitrapaksha Lahiri ephemeris background, and astronomical principles.
+- [Privacy Policy](https://www.kundliyogcalculator.com/privacy-policy): Zero database persistence guarantee; 100% in-browser client-side computations.
+- [Astrological Disclaimer](https://www.kundliyogcalculator.com/disclaimer): Cultural, spiritual, and educational scope of Jyotish interpretations.
+- [Complete Sitemap](https://www.kundliyogcalculator.com/sitemap): Comprehensive directory of all astrological guides.
