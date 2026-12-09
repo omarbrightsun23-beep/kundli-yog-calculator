@@ -197,13 +197,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   const titleSize = {
     sm: 'text-lg sm:text-xl',
-    md: 'text-xl sm:text-2xl',
+    md: 'text-lg sm:text-2xl',
     lg: 'text-2xl sm:text-3xl'
   }[size];
 
   const subtitleSize = {
     sm: 'text-[9px]',
-    md: 'text-[10px] sm:text-[11px]',
+    md: 'text-[8px] tracking-[0.16em] sm:text-[11px] sm:tracking-[0.20em]',
     lg: 'text-xs'
   }[size];
 
@@ -246,7 +246,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </div>
 
       {/* Typography Lockup */}
-      <div className="flex flex-col justify-center text-left leading-none">
+      <div className="flex flex-col justify-center text-left leading-none min-w-0">
         <div className={`font-cinzel font-black tracking-wider ${titleSize} ${inverted ? 'text-white' : 'text-[#003865]'}`}>
           <span>KUNDLI </span>
           <span className="text-[#FBAF3C] group-hover:text-[#e59f30] transition-colors">
@@ -255,7 +255,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </div>
 
         {showSubtitle && variant !== 'compact' && (
-          <div className={`mt-1 font-sans font-bold uppercase tracking-[0.20em] ${inverted ? 'text-[#EFE6C8]' : 'text-[#828892]'} ${subtitleSize}`}>
+          <div className={`mt-1 font-sans font-bold uppercase ${subtitleSize} ${inverted ? 'text-[#EFE6C8]' : 'text-[#828892]'}`}>
             ROYAL HOROSCOPE &amp; YOGA ANALYZER
           </div>
         )}

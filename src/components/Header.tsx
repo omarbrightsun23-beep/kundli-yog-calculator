@@ -42,7 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
         id="main-navigation"
         className="border-b border-[#E2DCB9] bg-white sticky top-0 z-40 transition-colors shadow-xs"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 md:py-0 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2">
           <BrandLogo
             variant="full"
             size="md"
@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0 max-sm:w-full max-sm:justify-end">
             <button
               id="header-cta-btn"
               onClick={onScrollToCalculator}
