@@ -51,6 +51,14 @@ import {
   CAN_MANGLIK_MARRY_NON_MANGLIK_CONTENT_HTML
 } from '../src/data/canManglikMarryNonManglikArticle';
 import {
+  KAAL_SARP_DOSHA_TYPES_PATH,
+  KAAL_SARP_DOSHA_TYPES_TITLE,
+  KAAL_SARP_DOSHA_TYPES_DESCRIPTION,
+  KAAL_SARP_DOSHA_TYPES_HEADING,
+  KAAL_SARP_DOSHA_TYPES_HERO_IMAGE,
+  KAAL_SARP_DOSHA_TYPES_CONTENT_HTML
+} from '../src/data/kaalSarpDoshaTypesArticle';
+import {
   BHAKOOT_DOSHA_PATH,
   BHAKOOT_DOSHA_TITLE,
   BHAKOOT_DOSHA_DESCRIPTION,
@@ -224,6 +232,17 @@ STATIC_ROUTES.push({
   schemaType: 'Article',
   ogImage: CAN_MANGLIK_MARRY_NON_MANGLIK_HERO_IMAGE,
   contentHtml: CAN_MANGLIK_MARRY_NON_MANGLIK_CONTENT_HTML
+});
+
+// Editorial guide: Kaal Sarp Dosha Types: All 12 Types, Effects and the Honest Truth About Remedies (article content lives in src/data/kaalSarpDoshaTypesArticle.ts)
+STATIC_ROUTES.push({
+  path: KAAL_SARP_DOSHA_TYPES_PATH,
+  title: KAAL_SARP_DOSHA_TYPES_TITLE,
+  description: KAAL_SARP_DOSHA_TYPES_DESCRIPTION,
+  heading: KAAL_SARP_DOSHA_TYPES_HEADING,
+  schemaType: 'Article',
+  ogImage: KAAL_SARP_DOSHA_TYPES_HERO_IMAGE,
+  contentHtml: KAAL_SARP_DOSHA_TYPES_CONTENT_HTML
 });
 
 // Editorial guide: Bhakoot Dosha: Meaning (article content lives in src/data/bhakootDoshaArticle.ts)

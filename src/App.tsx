@@ -44,6 +44,12 @@ import {
   CAN_MANGLIK_MARRY_NON_MANGLIK_TITLE,
   CAN_MANGLIK_MARRY_NON_MANGLIK_DESCRIPTION
 } from './data/canManglikMarryNonManglikArticle';
+import { KaalSarpDoshaTypesArticle } from './components/KaalSarpDoshaTypesArticle';
+import {
+  KAAL_SARP_DOSHA_TYPES_PATH,
+  KAAL_SARP_DOSHA_TYPES_TITLE,
+  KAAL_SARP_DOSHA_TYPES_DESCRIPTION
+} from './data/kaalSarpDoshaTypesArticle';
 import { BhakootDoshaArticle } from './components/BhakootDoshaArticle';
 import {
   BHAKOOT_DOSHA_PATH,
@@ -109,6 +115,7 @@ export default function App() {
   const [isKundliMatchingWithoutExactBirthTimeRoute, setIsKundliMatchingWithoutExactBirthTimeRoute] = useState<boolean>(false);
   const [isManglikDoshaCheckCancellationRoute, setIsManglikDoshaCheckCancellationRoute] = useState<boolean>(false);
   const [isCanManglikMarryNonManglikRoute, setIsCanManglikMarryNonManglikRoute] = useState<boolean>(false);
+  const [isKaalSarpDoshaTypesRoute, setIsKaalSarpDoshaTypesRoute] = useState<boolean>(false);
   const [isBhakootDoshaRoute, setIsBhakootDoshaRoute] = useState<boolean>(false);
   const [isNadiDoshaRoute, setIsNadiDoshaRoute] = useState<boolean>(false);
 
@@ -159,6 +166,7 @@ export default function App() {
       setIsKundliMatchingWithoutExactBirthTimeRoute(path === KUNDLI_MATCHING_WITHOUT_EXACT_BIRTH_TIME_PATH);
       setIsManglikDoshaCheckCancellationRoute(path === MANGLIK_DOSHA_CHECK_CANCELLATION_PATH);
       setIsCanManglikMarryNonManglikRoute(path === CAN_MANGLIK_MARRY_NON_MANGLIK_PATH);
+      setIsKaalSarpDoshaTypesRoute(path === KAAL_SARP_DOSHA_TYPES_PATH);
       setIsBhakootDoshaRoute(path === BHAKOOT_DOSHA_PATH);
       setIsNadiDoshaRoute(path === NADI_DOSHA_PATH);
 
@@ -306,6 +314,17 @@ export default function App() {
           ogType: 'article'
         });
         return;
+      } else if (path === KAAL_SARP_DOSHA_TYPES_PATH) {
+        setIsNotFoundRoute(false);
+        setActiveYogaArticle(null);
+        setActivePolicyModal(null);
+        updatePageSEO({
+          title: KAAL_SARP_DOSHA_TYPES_TITLE,
+          description: KAAL_SARP_DOSHA_TYPES_DESCRIPTION,
+          canonicalUrl: `${DOMAIN}${KAAL_SARP_DOSHA_TYPES_PATH}`,
+          ogType: 'article'
+        });
+        return;
       } else if (path === BHAKOOT_DOSHA_PATH) {
         setIsNotFoundRoute(false);
         setActiveYogaArticle(null);
@@ -368,6 +387,7 @@ export default function App() {
     setIsKundliMatchingWithoutExactBirthTimeRoute(false);
     setIsManglikDoshaCheckCancellationRoute(false);
     setIsCanManglikMarryNonManglikRoute(false);
+    setIsKaalSarpDoshaTypesRoute(false);
     setIsBhakootDoshaRoute(false);
     setIsNadiDoshaRoute(false);
     if (window.location.pathname !== '/') {
@@ -585,6 +605,8 @@ export default function App() {
           <ManglikDoshaCheckCancellationArticle />
         ) : isCanManglikMarryNonManglikRoute ? (
           <CanManglikMarryNonManglikArticle />
+        ) : isKaalSarpDoshaTypesRoute ? (
+          <KaalSarpDoshaTypesArticle />
         ) : isBhakootDoshaRoute ? (
           <BhakootDoshaArticle />
         ) : isNadiDoshaRoute ? (
