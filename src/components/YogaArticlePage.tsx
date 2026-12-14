@@ -10,6 +10,10 @@ import {
 } from 'lucide-react';
 import { YOGA_ENCYCLOPEDIA, YogaArticle } from '../data/yogaEncyclopedia';
 import { FORMATION_IMAGE_ALT, formationImageSrc } from '../data/formationImages';
+import {
+  GAJAKESARI_YOGA_HEADING,
+  GAJAKESARI_YOGA_CONTENT_HTML
+} from '../data/gajakesariYogaArticle';
 import { YogaNuance } from './YogaNuance';
 
 interface YogaArticlePageProps {
@@ -57,6 +61,11 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
   // in "in Kundli" (e.g. "Raj Yoga in Kundli"), so appending "in Your Own
   // Kundli" read clumsily ("Check Raj Yoga in Kundli in Your Own Kundli").
   const ctaName = article.name.replace(/\s+in Kundli$/i, '');
+  // Gajakesari carries the full strengthened guide (quick answer, step-by-step
+  // check, strength test, dasha timing, FAQs) instead of the generic
+  // encyclopedia sections; header, calculator CTA and related-yoga cards
+  // stay identical to every other yoga page.
+  const isGajakesari = article.slug === 'gajakesari-yoga';
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
@@ -80,7 +89,7 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold font-cinzel tracking-tight mb-2 leading-tight text-[#003865]">
-          {article.name}
+          {isGajakesari ? GAJAKESARI_YOGA_HEADING : article.name}
         </h1>
         <div className="text-base text-[#828892] font-serif font-semibold mb-3">
           {article.sanskritName}
@@ -90,6 +99,25 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
           {article.planetsInvolved.join(', ')}
         </p>
 
+        {isGajakesari ? (
+          <div
+            className="text-[#2C3138] text-sm sm:text-base font-normal
+              [&_p]:mb-4 [&_p]:leading-relaxed
+              [&_h2]:font-cinzel [&_h2]:font-bold [&_h2]:text-[#003865] [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:mt-10 [&_h2]:mb-4
+              [&_h3]:font-cinzel [&_h3]:font-bold [&_h3]:text-[#003865] [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:mt-8 [&_h3]:mb-3
+              [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:space-y-2
+              [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_ol]:space-y-2
+              [&_li]:leading-relaxed
+              [&_a]:text-[#003865] [&_a]:font-semibold [&_a]:underline [&_a]:decoration-[#FBAF3C] [&_a]:decoration-2 [&_a]:underline-offset-2 hover:[&_a]:text-[#002b4d]
+              [&_img]:w-full [&_img]:max-w-2xl [&_img]:mx-auto [&_img]:block [&_img]:h-auto [&_img]:rounded-2xl [&_img]:border [&_img]:border-[#E2DCB9] [&_img]:shadow-sm [&_img]:my-6
+              [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:my-6 [&_table]:bg-white [&_table]:shadow-xs
+              [&_th]:border [&_th]:border-[#E2DCB9] [&_th]:bg-[#FAF8F2] [&_th]:text-[#003865] [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold
+              [&_td]:border [&_td]:border-[#E2DCB9] [&_td]:px-3 [&_td]:py-2 [&_td]:align-top
+              [&_hr]:my-8 [&_hr]:border-[#E2DCB9]"
+            dangerouslySetInnerHTML={{ __html: GAJAKESARI_YOGA_CONTENT_HTML }}
+          />
+        ) : (
+        <>
         {/* Shloka summary quote */}
         <div className="p-4 sm:p-5 rounded-xl bg-[#FAF8F2] border-l-4 border-[#FBAF3C] mb-8 text-sm text-[#2C3138] italic">
           &ldquo;{article.shlokaSummary}&rdquo;
@@ -201,6 +229,9 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
             </div>
           )}
         </div>
+
+        </>
+        )}
 
         {/* Compact calculator entry point — a clear call to the homepage
             calculator, NOT the full homepage rendered underneath. */}

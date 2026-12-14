@@ -3,6 +3,11 @@ import path from 'node:path';
 import { YOGA_ENCYCLOPEDIA } from '../src/data/yogaEncyclopedia';
 import { FORMATION_IMAGE_ALT, formationImageSrc } from '../src/data/formationImages';
 import {
+  GAJAKESARI_YOGA_HEADING,
+  GAJAKESARI_YOGA_HERO_IMAGE,
+  GAJAKESARI_YOGA_CONTENT_HTML
+} from '../src/data/gajakesariYogaArticle';
+import {
   SHADI_MUHURAT_PATH,
   SHADI_MUHURAT_TITLE,
   SHADI_MUHURAT_DESCRIPTION,
@@ -285,13 +290,23 @@ for (const yoga of YOGA_ENCYCLOPEDIA) {
     .slice(0, 4)
     .map((item) => item.yoga);
 
+  // Gajakesari is the strengthened guide: same URL, title and meta
+  // description as the encyclopedia entry, but the full upgraded article
+  // body (src/data/gajakesariYogaArticle.ts) with its hero as the OG image.
+  const isGajakesari = yoga.slug === 'gajakesari-yoga';
+
   STATIC_ROUTES.push({
     path: `/yoga/${yoga.slug}`,
     title: cleanTitle,
     description: yoga.metaDescription,
-    heading: `${yoga.name} (${yoga.sanskritName})`,
+    heading: isGajakesari ? GAJAKESARI_YOGA_HEADING : `${yoga.name} (${yoga.sanskritName})`,
     schemaType: 'Article',
-    contentHtml: `
+    ogImage: isGajakesari ? GAJAKESARI_YOGA_HERO_IMAGE : undefined,
+    contentHtml: isGajakesari ? `
+      ${GAJAKESARI_YOGA_CONTENT_HTML}
+        <hr style="margin: 24px 0; border: none; border-top: 1px solid #E2DCB9;" />
+        <p><a href="/#calculator"><strong>Calculate this yoga in your personal Janam Kundli with our Free Kundli Yog Calculator &rarr;</strong></a></p>
+    ` : `
       <article>
         <h2>Classical Parashari Overview</h2>
         <p><strong>Category:</strong> ${escapeHtml(yoga.category)}</p>
