@@ -14,6 +14,10 @@ import {
   GAJAKESARI_YOGA_HEADING,
   GAJAKESARI_YOGA_CONTENT_HTML
 } from '../data/gajakesariYogaArticle';
+import {
+  RAJ_YOGA_HEADING,
+  RAJ_YOGA_CONTENT_HTML
+} from '../data/rajYogaArticle';
 import { YogaNuance } from './YogaNuance';
 
 interface YogaArticlePageProps {
@@ -61,11 +65,16 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
   // in "in Kundli" (e.g. "Raj Yoga in Kundli"), so appending "in Your Own
   // Kundli" read clumsily ("Check Raj Yoga in Kundli in Your Own Kundli").
   const ctaName = article.name.replace(/\s+in Kundli$/i, '');
-  // Gajakesari carries the full strengthened guide (quick answer, step-by-step
-  // check, strength test, dasha timing, FAQs) instead of the generic
-  // encyclopedia sections; header, calculator CTA and related-yoga cards
-  // stay identical to every other yoga page.
-  const isGajakesari = article.slug === 'gajakesari-yoga';
+  // Strengthened guides (Gajakesari, Raj Yoga) carry the full upgraded
+  // article (quick answer, diagnostic/strength sections, dasha timing, FAQs)
+  // instead of the generic encyclopedia sections; header, calculator CTA and
+  // related-yoga cards stay identical to every other yoga page.
+  const strengthened =
+    article.slug === 'gajakesari-yoga'
+      ? { heading: GAJAKESARI_YOGA_HEADING, html: GAJAKESARI_YOGA_CONTENT_HTML }
+      : article.slug === 'raj-yoga'
+        ? { heading: RAJ_YOGA_HEADING, html: RAJ_YOGA_CONTENT_HTML }
+        : null;
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
@@ -89,7 +98,7 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold font-cinzel tracking-tight mb-2 leading-tight text-[#003865]">
-          {isGajakesari ? GAJAKESARI_YOGA_HEADING : article.name}
+          {strengthened ? strengthened.heading : article.name}
         </h1>
         <div className="text-base text-[#828892] font-serif font-semibold mb-3">
           {article.sanskritName}
@@ -99,7 +108,7 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
           {article.planetsInvolved.join(', ')}
         </p>
 
-        {isGajakesari ? (
+        {strengthened ? (
           <div
             className="text-[#2C3138] text-sm sm:text-base font-normal
               [&_p]:mb-4 [&_p]:leading-relaxed
@@ -114,7 +123,7 @@ export const YogaArticlePage: React.FC<YogaArticlePageProps> = ({
               [&_th]:border [&_th]:border-[#E2DCB9] [&_th]:bg-[#FAF8F2] [&_th]:text-[#003865] [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold
               [&_td]:border [&_td]:border-[#E2DCB9] [&_td]:px-3 [&_td]:py-2 [&_td]:align-top
               [&_hr]:my-8 [&_hr]:border-[#E2DCB9]"
-            dangerouslySetInnerHTML={{ __html: GAJAKESARI_YOGA_CONTENT_HTML }}
+            dangerouslySetInnerHTML={{ __html: strengthened.html }}
           />
         ) : (
         <>

@@ -8,6 +8,11 @@ import {
   GAJAKESARI_YOGA_CONTENT_HTML
 } from '../src/data/gajakesariYogaArticle';
 import {
+  RAJ_YOGA_HEADING,
+  RAJ_YOGA_HERO_IMAGE,
+  RAJ_YOGA_CONTENT_HTML
+} from '../src/data/rajYogaArticle';
+import {
   SHADI_MUHURAT_PATH,
   SHADI_MUHURAT_TITLE,
   SHADI_MUHURAT_DESCRIPTION,
@@ -290,20 +295,25 @@ for (const yoga of YOGA_ENCYCLOPEDIA) {
     .slice(0, 4)
     .map((item) => item.yoga);
 
-  // Gajakesari is the strengthened guide: same URL, title and meta
+  // Strengthened guides (Gajakesari, Raj Yoga): same URL, title and meta
   // description as the encyclopedia entry, but the full upgraded article
-  // body (src/data/gajakesariYogaArticle.ts) with its hero as the OG image.
-  const isGajakesari = yoga.slug === 'gajakesari-yoga';
+  // body (src/data/*YogaArticle.ts) with its hero as the OG image.
+  const strengthened =
+    yoga.slug === 'gajakesari-yoga'
+      ? { heading: GAJAKESARI_YOGA_HEADING, hero: GAJAKESARI_YOGA_HERO_IMAGE, html: GAJAKESARI_YOGA_CONTENT_HTML }
+      : yoga.slug === 'raj-yoga'
+        ? { heading: RAJ_YOGA_HEADING, hero: RAJ_YOGA_HERO_IMAGE, html: RAJ_YOGA_CONTENT_HTML }
+        : null;
 
   STATIC_ROUTES.push({
     path: `/yoga/${yoga.slug}`,
     title: cleanTitle,
     description: yoga.metaDescription,
-    heading: isGajakesari ? GAJAKESARI_YOGA_HEADING : `${yoga.name} (${yoga.sanskritName})`,
+    heading: strengthened ? strengthened.heading : `${yoga.name} (${yoga.sanskritName})`,
     schemaType: 'Article',
-    ogImage: isGajakesari ? GAJAKESARI_YOGA_HERO_IMAGE : undefined,
-    contentHtml: isGajakesari ? `
-      ${GAJAKESARI_YOGA_CONTENT_HTML}
+    ogImage: strengthened ? strengthened.hero : undefined,
+    contentHtml: strengthened ? `
+      ${strengthened.html}
         <hr style="margin: 24px 0; border: none; border-top: 1px solid #E2DCB9;" />
         <p><a href="/#calculator"><strong>Calculate this yoga in your personal Janam Kundli with our Free Kundli Yog Calculator &rarr;</strong></a></p>
     ` : `
